@@ -1,3 +1,11 @@
+import ProductInfo from "../components/ProductInfo";
+import Button from "@/components/Button";
+
 export default function Product() {
-  return <h1>상품 상세 페이지</h1>;
+  return (
+    <div>
+      <ProductInfo />
+      <Button>구매하기</Button>
+    </div>
+  );
 }
