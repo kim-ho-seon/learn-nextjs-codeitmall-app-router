@@ -1,13 +1,16 @@
-import ProductList from "./components/ProductList";
-import {getProducts} from "@/lib/data";
+import LoadMoreProductList from "./components/LoadMoreProductList";
+import {getInitialProducts} from "@/lib/data";
 
 export default async function Home() {
-  // const res = await get("/products"); //데이터확인
-  const {results: products} = await getProducts();
+  // const res = await get("/products"); //데이터 확인
+  const {results: products, next} = await getInitialProducts();
+  // const res = await getInitialProducts(); // 데이터 확인
+  // const {results: products} = res;
+  // console.log(res);
+
   return (
     <div>
-      <h1>Home page</h1>
-      <ProductList products={products} />
+      <LoadMoreProductList key="all" initialProducts={products} initialNext={next} />
     </div>
   );
 }
