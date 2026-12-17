@@ -2,6 +2,7 @@ import ProductInfo from "./components/ProductInfo";
 import SizeReviewList from "./components/SizeReviewList";
 import {getProduct, getSizeReviews} from "@/lib/data";
 import styles from "./page.module.css";
+import SizeReviewForm from "./components/SizeReviewForm";
 
 export default async function Product({params}) {
   const {id} = await params;
@@ -29,6 +30,10 @@ export default async function Product({params}) {
               <SizeReviewList sizeReviews={sizeReviews} />
             </section>
           )}
+          <section className={styles.section}>
+            <h2 className={styles.sectionTitle}>사이즈 추천하기</h2>
+            <SizeReviewForm product={product} />
+          </section>
         </div>
       </div>
     </>
