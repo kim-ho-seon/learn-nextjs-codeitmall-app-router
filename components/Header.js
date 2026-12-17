@@ -4,6 +4,8 @@ import Link from "next/link";
 import styles from "./Header.module.css";
 import logoWhite from "@/assets/logo-white.svg";
 import settingWhite from "@/assets/setting-white.svg";
+import logoBlack from "@/assets/logo-black.svg";
+import settingBlack from "@/assets/setting-black.svg";
 import {useTheme} from "@/contexts/ThemeContext";
 export default function Header({className = "", ...props}) {
   const {theme} = useTheme();
@@ -12,10 +14,10 @@ export default function Header({className = "", ...props}) {
     <header className={styles.header}>
       <div className={styles.container}>
         <Link href="/">
-          <img src={logoWhite.src} alt="CodeitMall" width={155} height={29} />
+          <img src={theme === "light" ? logoBlack.src : logoWhite.src} alt="CodeitMall" width={155} height={29} />
         </Link>
         <Link href="/settings">
-          <img src={settingWhite.src} alt="Settings" width={20} height={20} />
+          <img src={theme === "light" ? settingBlack.src : settingWhite.src} alt="Settings" width={20} height={20} />
         </Link>
       </div>
     </header>
