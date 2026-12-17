@@ -1,8 +1,13 @@
+"use client";
+
 import Link from "next/link";
 import styles from "./Header.module.css";
 import logoWhite from "@/assets/logo-white.svg";
 import settingWhite from "@/assets/setting-white.svg";
+import {useTheme} from "@/contexts/ThemeContext";
 export default function Header({className = "", ...props}) {
+  const {theme} = useTheme();
+
   return (
     <header className={styles.header}>
       <div className={styles.container}>
