@@ -4,6 +4,11 @@ import {getProduct, getSizeReviews} from "@/lib/data";
 import styles from "./page.module.css";
 import SizeReviewForm from "./components/SizeReviewForm";
 
+export async function generateStaticParams() {
+  const {results} = await get("/products?limit=100");
+  return results.map((product) => ({id: product.id.toString()}));
+}
+
 export default async function Product({params}) {
   const {id} = await params;
   // 비동기 작업을 병렬적으로 가져오면 효율적 이때 promise.all get request를 동시에 보냄
