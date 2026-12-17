@@ -1,5 +1,8 @@
+import {Suspense} from "react";
+import FeaturedBanner from "./components/FeaturedBanner";
 import LoadMoreProductList from "./components/LoadMoreProductList";
 import {getInitialProducts} from "@/lib/data";
+import ProductListSkeleton from "./components/ProductListSkeleton";
 
 export default async function Home() {
   // const res = await get("/products"); //데이터 확인
@@ -10,7 +13,10 @@ export default async function Home() {
 
   return (
     <div>
-      <LoadMoreProductList key="all" initialProducts={products} initialNext={next} />
+      <FeaturedBanner />
+      <Suspense fallback={<ProductListSkeleton />}>
+        <LoadMoreProductList key="all" initialProducts={products} initialNext={next} />
+      </Suspense>
     </div>
   );
 }
