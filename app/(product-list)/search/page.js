@@ -6,7 +6,7 @@ export default async function Search({searchParams}) {
   const {results: products, next} = await getInitialProducts(q);
   return (
     <div>
-      <h1>검색페이지</h1>
+      <h2 className={styles.title}>검색 결과</h2>
       <LoadMoreProductList key={q || "all"} initialProducts={products} initialNext={next} />
     </div>
   );
