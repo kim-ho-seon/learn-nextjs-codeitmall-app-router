@@ -1,7 +1,10 @@
 "use client";
+
 import {useState} from "react";
 import ProductList from "./ProductList";
 import {get} from "@/lib/fetch";
+import Button from "@/components/Button";
+import styles from "./LoadMoreProductList.module.css";
 
 export default function LoadMoreProductList({initialProducts = [], initialNext = null}) {
   const [products, setProducts] = useState(initialProducts);
@@ -31,11 +34,13 @@ export default function LoadMoreProductList({initialProducts = [], initialNext =
     <div>
       <ProductList products={products} />
       {next && (
-        <button style={{marginTop: "20px"}} onClick={handleLoadMore} disabled={loading}>
-          상품 더 보기
-        </button>
+        <div className={styles.loadMore}>
+          <Button onClick={handleLoadMore} disabled={loading}>
+            상품 더 보기
+          </Button>
+        </div>
       )}
-      {error && <div>상품을 더 불러오는데 실패했습니다.</div>}
+      {error && <div className={styles.error}>상품을 더 불러오는데 실패했습니다.</div>}
     </div>
   );
 }

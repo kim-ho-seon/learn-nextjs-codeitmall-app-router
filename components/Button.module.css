@@ -13,3 +13,8 @@
 .button:disabled {
   opacity: 0.5;
 }
+
+:global(.light) .button {
+  color: #f9f9f9;
+  background-color: #505050;
+}
