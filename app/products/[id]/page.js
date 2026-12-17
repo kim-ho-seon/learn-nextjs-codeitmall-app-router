@@ -3,6 +3,7 @@ import SizeReviewList from "./components/SizeReviewList";
 import {getProduct, getSizeReviews} from "@/lib/data";
 import styles from "./page.module.css";
 import SizeReviewForm from "./components/SizeReviewForm";
+import {get} from "@/lib/fetch";
 
 export async function generateStaticParams() {
   const {results} = await get("/products?limit=100");
